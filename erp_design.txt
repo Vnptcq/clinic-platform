@@ -1,0 +1,463 @@
+ I. Nhóm Identity & Access (RBAC)
+
+1. User
+
+- id (UUID, PK)
+
+- username
+
+- password_hash
+
+- email
+
+- phone
+
+- avatar_url
+
+- status
+
+- last_login_at
+
+- failed_login_count
+
+- locked_until
+
+- language
+
+- timezone
+
+- created_at
+
+- updated_at
+
+2. Role
+
+- id (PK)
+
+- name
+
+- description
+
+3. Permission
+
+- id
+
+- code
+
+- description
+
+- module
+
+4. UserRole
+
+- user_id (FK)
+
+- role_id (FK)
+
+5. RolePermission
+
+- role_id
+
+- permission_id
+
+6. UserPermission
+
+- user_id
+
+- permission_id
+
+II. Clinic Structure
+
+7. Clinic
+
+- id
+
+- name
+
+- address
+
+- phone
+
+- email
+
+- is_active
+
+8. Department
+
+- id
+
+- clinic_id (FK)
+
+- name
+
+9. Room
+
+- id
+
+- department_id (FK)
+
+- room_number
+
+- room_type
+
+III. Staff & HR
+
+10. Staff
+
+- id
+
+- user_id (FK)
+
+- clinic_id (FK)
+
+- staff_code
+
+- department_id
+
+- license_number
+
+- license_expiry
+
+- hire_date
+
+- employment_type
+
+- base_salary
+
+11. Doctor
+
+- staff_id (PK, FK)
+
+- specialty
+
+- years_of_experience
+
+12. Nurse
+
+- staff_id (PK, FK)
+
+- level
+
+13. WorkShift
+
+- id
+
+- staff_id
+
+- start_time
+
+- end_time
+
+IV. Patient & Medical Profile
+
+14. Patient
+
+- id (PK)
+- clinic_id (FK)
+- medical_record_number
+- full_name
+- dob
+- gender
+- blood_type
+- height
+- weight
+- chronic_diseases
+- allergies_text
+- emergency_contact_name
+- emergency_contact_phone
+- created_at
+- deleted_at
+
+15. UserPatient
+- user_id (FK)
+- patient_id (FK)
+- relation_type
+
+16. Insurance
+- id
+- patient_id
+- provider
+- policy_number
+- expiry_date
+
+V. Appointment & Scheduling
+
+17. Appointment
+
+- id
+
+- clinic_id
+
+- patient_id
+
+- doctor_id
+
+- room_id
+
+- appointment_type
+
+- priority_level
+
+- time_start
+
+- time_end
+
+- status
+
+- checkin_at
+
+- checkout_at
+
+- cancel_reason
+
+- created_channel
+
+18. Queue
+
+- id
+
+- appointment_id
+
+- queue_number
+
+- status
+
+VI. Medical Records (EMR)
+
+19. MedicalRecord
+
+- id
+- patient_id
+- doctor_id
+- appointment_id
+- icd10_main
+- icd10_sub
+- chief_complaint
+- vital_signs_json
+- diagnosis
+- treatment_plan
+- follow_up_date
+- is_finalized
+- record_hash // chống sửa đổi
+- deleted_at
+
+20. Service
+- id
+- code
+- name
+- service_type  // khám, xét nghiệm, chẩn đoán hình ảnh
+
+21. MedicalService
+- medical_record_id
+- performer_id
+- service_id
+- quantity
+- price
+
+22. MedicalAttachment
+- id
+- medical_record_id
+- file_type // image, pdf, dicom
+- file_url
+- created_at
+
+23. LabOrder
+
+- id
+
+- medical_record_id
+
+- test_type
+
+- status
+
+24. LabResult
+
+- id
+
+- lab_order_id
+
+- result
+
+- result_date
+
+25. Prescription
+
+- id
+
+- medical_record_id
+
+- medicine_id
+
+- dosage
+
+- frequency
+
+- duration_days
+
+- instruction
+
+VII. Pharmacy & Inventory
+
+26. Medicine
+
+- id
+
+- name
+
+- unit
+
+- price
+
+27.Unit
+-id
+-name /viên,hộp,thùng
+
+28. UnitConversion
+- medicine_id
+- from_unit_id
+- to_unit_id
+- factor
+
+29. Inventory
+
+- id
+- clinic_id
+- medicine_id
+- batch_number
+- expiry_date
+- quantity
+- cost_price
+- selling_price
+
+30. StockTransaction
+
+- id
+
+- inventory_id
+
+- type  // import, export, destroy
+
+- quantity
+
+- created_at
+
+VIII. Billing & Payment
+
+25. Invoice
+
+- id
+
+- patient_id
+
+- appointment_id
+
+- invoice_number
+
+- total_amount
+
+- tax_amount
+
+- discount_amount
+
+- insurance_covered_amount
+
+- status
+
+- issued_by
+
+26. InvoiceItem
+
+- id
+
+- invoice_id
+
+- description
+
+- amount
+
+27. Payment
+
+- id
+
+- invoice_id
+
+- method
+
+- provider
+
+- transaction_code
+
+- amount
+
+- status
+
+- paid_at
+
+IX. Communication & Notification
+
+28. Notification
+
+- id
+
+- user_id
+
+- type
+
+- title
+
+- content
+
+- read_at
+
+29. Message
+
+- id
+
+- sender_id
+
+- receiver_id
+
+- content
+
+- sent_at
+
+X. Audit & Legal
+
+30. AuditLog
+
+- id
+
+- user_id
+
+- action
+
+- entity
+
+- entity_id
+
+- ip_address
+
+- user_agent
+
+- created_at
+
+31. Consent
+
+- id
+
+- patient_id
+
+- consent_type
+
+- signed_at
+
+XI. System Configuration
+
+32. SystemSetting
+
+- id
+
+- key
+
+- value 
